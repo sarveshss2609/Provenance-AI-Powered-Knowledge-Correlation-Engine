@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink text-parchment font-body;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(107, 143, 113, 0.06), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(201, 138, 62, 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(107, 143, 113, 0.35);
+  }
+  *:focus-visible {
+    outline: 2px solid #6B8F71;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The confidence stamp: the page's signature element. Styled like a
+     rotated rubber verification stamp, reinforcing "this claim is
+     backed by evidence" rather than a generic colored pill badge. */
+  .stamp {
+    @apply inline-flex items-center justify-center font-mono uppercase tracking-widest text-xs font-medium;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    padding: 3px 10px;
+    transform: rotate(-3deg);
+    letter-spacing: 0.12em;
+  }
+
+  .hairline-card {
+    @apply bg-panel border border-hairline rounded-md;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
